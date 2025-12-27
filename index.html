@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diskwala Video Player</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #fff;
+    }.player-container {
+  background: #111;
+  width: 90%;
+  max-width: 900px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  padding: 20px;
+}
+
+.player-container h1 {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+.player-container p {
+  text-align: center;
+  font-size: 14px;
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.input-group input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.input-group button {
+  padding: 12px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #00c6ff;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  color: #fff;
+  font-weight: bold;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.input-group button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+video {
+  width: 100%;
+  max-height: 480px;
+  border-radius: 10px;
+  background: #000;
+}
+
+.features {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.features strong {
+  color: #fff;
+}
+
+footer {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 12px;
+  color: #777;
+}
+
+  </style>
+</head>
+<body>
+  <div class="player-container">
+    <h1>🎬 Diskwala Video Player</h1>
+    <p>Paste your video link below and play instantly</p><div class="input-group">
+  <input
+    type="text"
+    id="videoUrl"
+    placeholder="Enter direct video link (mp4, webm, ogg, or stream URL)"
+  />
+  <button onclick="loadVideo()">Play</button>
+</div>
+
+<video id="videoPlayer" controls>
+  Your browser does not support the video tag.
+</video>
+
+<div class="features">
+  <strong>How it works:</strong><br />
+  1. Copy a direct video URL (example: .mp4, .webm, .ogg).<br />
+  2. Paste the link into the input box above.<br />
+  3. Click <strong>Play</strong> to start streaming.<br /><br />
+
+  <strong>Player features:</strong><br />
+  • Play / Pause controls<br />
+  • Volume adjustment<br />
+  • Fullscreen mode<br />
+  • Mobile & desktop friendly UI<br /><br />
+
+  <strong>Supported links:</strong><br />
+  • Direct video file URLs (MP4 recommended)<br />
+  • Publicly accessible streaming links<br />
+  • HTTPS links for best compatibility
+</div>
+
+<footer>
+  Diskwala Player • Simple link-based online video playback
+</footer>
+
+  </div>  <script>
+    function loadVideo() {
+      const url = document.getElementById('videoUrl').value.trim();
+      const player = document.getElementById('videoPlayer');
+
+      if (!url) {
+        alert('Please enter a valid video link');
+        return;
+      }
+
+      player.src = url;
+      player.load();
+      player.play().catch(() => {
+        alert('Unable to play this video. Please check the link format or permissions.');
+      });
+    }
+  </script></body>
+</html>
